@@ -36,6 +36,10 @@ func main() {
 
 	mux.HandleFunc("GET /health", hc.healthCheck)
 	mux.HandleFunc("POST /collections", ch.Create)
+	mux.HandleFunc("GET /collections", ch.List)
+	mux.HandleFunc("GET /collections/{id}", ch.GetByID)
+	mux.HandleFunc("PATCH /collections/{id}", ch.Update)
+	mux.HandleFunc("DELETE /collections/{id}", ch.Delete)
 
 	server := http.Server{
 		Addr:    ":8080",
